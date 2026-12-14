@@ -1,0 +1,39 @@
+# Where this app has been run, one record per firmware build.
+# The cpecontainers catalogue reads this file from the default branch.
+#
+# OpenWrt is the open stand-in: the app is for closed vendor firmware
+# with no app runtime, and each such firmware gets its own record when it
+# is run.
+apiVersion: cpecontainers.io/v1alpha1
+kind: CompatibilityRecords
+records:
+  - appVersion: 0.3.0
+    date: 2026-12-14
+    firmware:
+      name: OpenWrt
+      version: 24.10.8
+      build: r29233-443ec4032a
+      architecture: x86-64
+      target: emulated
+    executionEnvironment: none (script-template 0.2.0's loader, busybox sh)
+    evidence:
+      tier: reproduced
+      harness: https://github.com/ispx-limited/cpe-labs
+    result: pass
+    measured:
+      # The largest resident size of the loader and the runner, each a
+      # busybox sh process.
+      memoryBytes: 1088000
+    checks:
+      - name: signature
+        result: pass
+        note: The manifest was checked with usign against the only key installed.
+      - name: install
+        result: pass
+        note: wifi.sh and the nl80211 recipe were fetched with uclient-fetch, checked against the manifest and run from tmpfs, 48 KB in all.
+      - name: wifi-nl80211
+        result: pass
+        note: Two virtual radios, an access point and a client associated to it; the report's iw sections parsed by wifi-parser.py into both stations with signal and rates.
+      - name: broadcom-wl
+        result: unavailable
+        note: The emulated gateway has no Broadcom radio.
