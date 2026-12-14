@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: docker run --rm -v "$PWD:/mnt:ro" koalaman/shellcheck:stable -s sh /mnt/runner/runner.sh /mnt/tests/e2e.sh /mnt/tests/stub-wl
+      - name: Parser
+        run: python3 -m unittest discover -s tests -v
+      # The runner with the Broadcom recipe under busybox, against dummy wl
+      # interfaces and a stand-in wl, parsed as a receiver would.
+      - name: End to end
+        run: docker run --rm --cap-add NET_ADMIN -v "$PWD:/src:ro" alpine:3.20 sh /src/tests/e2e.sh

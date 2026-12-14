@@ -1,0 +1,14 @@
+cpecontainers-recipe 1
+name nl80211
+# WiFi through the kernel's nl80211, for drivers that use it: OpenWrt's
+# mac80211 drivers and others. Every command reads; none starts a scan.
+# What each prints is documented in iw(8) and the iw source:
+# https://git.kernel.org/pub/scm/linux/kernel/git/jberg/iw.git
+each IF match /sys/class/net/*/phy80211 4
+run iw.dev 300 10 iw dev
+run iw.station.${IF} 60 10 iw dev ${IF} station dump
+run iw.survey.${IF} 300 10 iw dev ${IF} survey dump
+run iw.info.${IF} 300 10 iw dev ${IF} info
+run iw.phy 3600 10 iw phy
+run iw.reg 3600 10 iw reg get
+read net.dev 60 /proc/net/dev

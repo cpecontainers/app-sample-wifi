@@ -1,0 +1,12 @@
+#!/bin/sh
+# Stands in for Broadcom's wl in tests: prints the fixture for a command.
+F=/src/tests/fixtures
+[ "$1" = -i ] && shift 2
+case $1 in
+    sta_info) cat $F/wl-sta-info-all.txt ;;
+    chanim_stats) cat $F/wl-chanim.txt ;;
+    assoclist) printf 'assoclist 02:00:00:00:00:01\n' ;;
+    chanspec) echo '100/80 (0xe06a)' ;;
+    noise) echo -93 ;;
+    *) echo "$1: stub" ;;
+esac

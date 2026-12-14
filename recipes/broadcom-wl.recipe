@@ -1,0 +1,17 @@
+cpecontainers-recipe 1
+name broadcom-wl
+# WiFi on Broadcom chipsets through the driver's own wl tool. Every
+# command reads; none starts a scan. wl prints a command's usage with
+# "wl <command> -h" where the firmware keeps the help text; the command
+# names are those of Broadcom's wl utility as shipped in GPL source
+# releases of Broadcom-based firmware.
+each RADIO match /sys/class/net/wl[0-9] 4
+each BSS match /sys/class/net/wl* 4
+run wl.sta.${BSS} 60 15 wl -i ${BSS} sta_info all
+run wl.assoclist.${BSS} 60 5 wl -i ${BSS} assoclist
+run wl.chanspec.${RADIO} 60 5 wl -i ${RADIO} chanspec
+run wl.noise.${RADIO} 60 5 wl -i ${RADIO} noise
+run wl.chanim.${RADIO} 60 5 wl -i ${RADIO} chanim_stats
+run wl.counters.${RADIO} 300 10 wl -i ${RADIO} counters
+run wl.status.${BSS} 300 10 wl -i ${BSS} status
+read net.dev 60 /proc/net/dev
