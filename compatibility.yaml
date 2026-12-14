@@ -10,6 +10,32 @@ records:
   - appVersion: 0.3.0
     date: 2026-12-14
     firmware:
+      name: Broadcom BCA
+      version: "17.10"
+      build: wl 17.10.369.39041 (r848551), Linux 4.19
+      architecture: armv7
+      target: hardware
+    executionEnvironment: none (run by hand under busybox sh)
+    evidence:
+      tier: reported
+      reportedBy:
+        name: Brandon Spendlove
+    result: partial
+    measured:
+      memoryBytes: 2396000
+    checks:
+      - name: broadcom-wl
+        result: pass
+        note: The released wifi.sh and broadcom-wl recipe, hashes matching the release, ran every command on two radios and five SSID interfaces; all 30 sections exited 0, sta_info all returning every client.
+      - name: report
+        result: pass
+        note: The report was built and compressed as the format says, and kept on the gateway when it could not be sent.
+      - name: loader
+        result: unavailable
+        note: The gateway's own processes reach only the operator's management network, so no update server was reachable for the loader.
+  - appVersion: 0.3.0
+    date: 2026-12-14
+    firmware:
       name: OpenWrt
       version: 24.10.8
       build: r29233-443ec4032a

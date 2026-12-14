@@ -44,10 +44,12 @@ receiver.
   [cpe-labs](https://github.com/ispx-limited/cpe-labs), with two virtual
   radios, an access point and a client associated to it. The record is
   in `compatibility.yaml`.
-- `broadcom-wl`: in CI, the runner under busybox against dummy `wl*`
-  interfaces and a stand-in `wl` printing recorded output; the report
-  parsed into stations and channels. Not yet recorded on Broadcom
-  firmware.
+- `broadcom-wl`: on a gateway with Broadcom's BCA 17.10 WiFi driver
+  (armv7, Linux 4.19), the released app and recipe run by hand: every
+  command on two radios and five SSID interfaces returned, 2.4 MB
+  resident. The loader was not run there. In CI, the runner under busybox
+  against dummy `wl*` interfaces and a stand-in `wl`, the report parsed
+  into stations and channels.
 
 ## Limitations
 
