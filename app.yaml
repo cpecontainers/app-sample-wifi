@@ -1,0 +1,40 @@
+# What this app is, what it ships and what it needs from a gateway.
+# The cpecontainers index reads this file from a release.
+apiVersion: cpecontainers.io/v1alpha1
+kind: Application
+metadata:
+  name: wifi
+  displayName: WiFi stations and channels
+  license: Apache-2.0
+  description: A sample app for gateways with no app runtime. It collects each WiFi client's signal, rates and retries, and each radio's channel load, from iw or Broadcom's wl, as raw output parsed on the server.
+spec:
+  capability:
+    category: wifi
+    observationPoint: gateway
+    settings: recipe
+    output: [report]
+  implementations:
+    - execution: script
+      language: posix-sh
+      platforms: []
+  footprint:
+    # Declared limits. Measured values belong in compatibility records.
+    binaryBytesMax: 65536
+    memoryBytesMax: 2097152
+    processes: 1
+    persistentWrites: none
+  requires:
+    - feature: firmware-loader
+      level: required
+    - feature: posix-shell
+      level: required
+    - feature: http-client
+      level: required
+    - feature: signature-check
+      level: required
+    - feature: tmpfs
+      level: required
+    - feature: wifi-driver
+      level: required
+    - feature: collector
+      level: required

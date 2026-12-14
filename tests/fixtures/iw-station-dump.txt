@@ -1,0 +1,15 @@
+Station 02:00:00:00:01:00 (on ap0)
+	inactive time:	420 ms
+	rx bytes:	1468
+	rx packets:	13
+	tx bytes:	519
+	tx packets:	5
+	tx retries:	0
+	tx failed:	0
+	signal:  	-30 dBm
+	signal avg:	-30 dBm
+	tx bitrate:	1.0 MBit/s
+	rx bitrate:	13.0 MBit/s MCS 8
+	authorized:	yes
+	associated:	yes
+	connected time:	12 seconds
